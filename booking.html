@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Booking Details | Royal The Event Planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(180deg,#020b22,#000814);
+color:white;
+}
+
+header{
+background:linear-gradient(135deg,#0a2cff,#1f9cff);
+padding:18px;
+text-align:center;
+font-size:24px;
+font-weight:600;
+letter-spacing:1px;
+}
+
+.container{
+max-width:1100px;
+margin:40px auto;
+padding:20px;
+}
+
+.back{
+color:#7dbbff;
+cursor:pointer;
+margin-bottom:15px;
+display:inline-block;
+}
+
+.card{
+background:linear-gradient(180deg,#061737,#040b1e);
+border-radius:18px;
+padding:45px 50px;
+box-shadow:0 10px 35px rgba(0,0,0,.6);
+}
+
+h2{
+text-align:center;
+color:#7dbbff;
+margin-bottom:30px;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:26px 32px;
+}
+
+.full{
+grid-column:1/3;
+}
+
+input,select{
+width:100%;
+padding:16px 18px;
+border-radius:12px;
+border:none;
+font-size:15px;
+outline:none;
+}
+
+.summary{
+margin-top:25px;
+background:rgba(0,0,0,.35);
+padding:18px;
+border-radius:14px;
+}
+
+.summary p{
+margin:6px 0;
+}
+
+.total{
+color:#00ffb3;
+font-weight:600;
+}
+
+.btn{
+margin-top:30px;
+width:100%;
+padding:16px;
+border:none;
+border-radius:30px;
+font-size:18px;
+font-weight:600;
+cursor:pointer;
+background:linear-gradient(135deg,#1f9cff,#7dbbff);
+color:#00152e;
+transition:.3s;
+}
+
+.btn:hover{transform:scale(1.02)}
+
+@media(max-width:768px){
+.form-grid{grid-template-columns:1fr}
+.full{grid-column:1/2}
+.card{padding:30px}
+}
+</style>
+</head>
+
+<body>
+
+<header>ROYAL THE EVENT PLANNER</header>
+
+<div class="container">
+
+<div class="back" onclick="history.back()">← Back</div>
+
+<div class="card">
+
+<h2>Booking Details</h2>
+
+<form id="bookingForm">
+
+<div class="form-grid">
+
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="tel" id="phone" placeholder="Phone Number" required>
+
+<input type="email" id="email" placeholder="Email Address">
+<input type="date" id="date" required>
+
+<select id="time" required>
+<option value="">Select Time</option>
+</select>
+
+<input type="text" id="address" placeholder="Complete Address" class="full" required>
+
+</div>
+
+<div class="summary">
+<p><b>Service:</b> <span id="serviceTxt"></span></p>
+<p><b>Package Price:</b> ₹ <span id="priceTxt"></span></p>
+<p class="total"><b>Total Amount:</b> ₹ <span id="totalTxt"></span></p>
+</div>
+
+<button class="btn">Proceed To Payment</button>
+
+</form>
+
+</div>
+</div>
+
+<script>
+emailjs.init("lzMsmbUCpVXBllyPl");
+
+const url=new URLSearchParams(window.location.search);
+let service=url.get("service") || "";
+let price=parseInt(url.get("price")) || 0;
+let packageName = url.get("package") || service;
+
+document.getElementById("serviceTxt").innerText=service;
+document.getElementById("priceTxt").innerText=price;
+document.getElementById("totalTxt").innerText=price;
+
+// Date validation – past date block
+let dateInput=document.getElementById("date");
+let today=new Date();
+dateInput.min=today.toISOString().split("T")[0];
+
+// Time Slot Generator – 12Hr format + current time +1hr logic
+let timeSelect=document.getElementById("time");
+
+function loadTimes(){
+timeSelect.innerHTML='<option value="">Select Time</option>';
+
+let now=new Date();
+let selectedDate=new Date(dateInput.value);
+
+for(let h=6;h<=22;h++){
+let t=new Date();
+t.setHours(h,0,0,0);
+
+if(selectedDate.toDateString() === now.toDateString()){
+if(t <= new Date(now.getTime()+60*60*1000)) continue;
+}
+
+let display=t.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true});
+timeSelect.innerHTML+=`<option value="${display}">${display}</option>`;
+}
+}
+
+dateInput.addEventListener("change",loadTimes);
+loadTimes();
+
+// Submit
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+let email=document.getElementById("email").value;
+let date=document.getElementById("date").value;
+let time=document.getElementById("time").value;
+let address=document.getElementById("address").value;
+
+window.location = "payment.html?amount=" + encodeURIComponent(price) +
+"&package=" + encodeURIComponent("₹" + price + " Package") +
+"&name=" + encodeURIComponent(name) +
+"&service=" + encodeURIComponent(service) +
+"&email=" + encodeURIComponent(email) +
+"&phone=" + encodeURIComponent(phone) +
+"&date=" + encodeURIComponent(date) +
+"&time=" + encodeURIComponent(time) +
+"&address=" + encodeURIComponent(address);9315149878
+
+
+});
+</script>
+
+</body>
+</html>

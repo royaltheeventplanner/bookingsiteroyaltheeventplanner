@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Services & Packages | Royal The Event Planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{margin:0;font-family:'Poppins',sans-serif;background:#020b22;color:white}
+
+header{
+background:linear-gradient(135deg,#0a2cff,#1f9cff);
+padding:18px;
+text-align:center;
+}
+
+h1{margin:0;font-size:26px}
+
+.container{padding:22px;max-width:1200px;margin:auto}
+
+h2{text-align:center;margin:20px 0;color:#79b9ff}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;
+}
+
+.card{
+background:#071735;
+border-radius:14px;
+overflow:hidden;
+box-shadow:0 6px 20px rgba(0,0,0,.4);
+transition:.3s;
+cursor:pointer;
+}
+
+.card:hover{transform:translateY(-5px)}
+
+.card img{width:100%;height:170px;object-fit:cover}
+
+.card-body{text-align:center;padding:12px}
+
+.card-body h3{margin:6px 0;font-size:16px;color:#a9ccff}
+
+.price{font-size:18px;font-weight:600;color:#7dffb3}
+
+.btn{
+margin-top:10px;
+padding:10px 22px;
+border:none;
+border-radius:25px;
+background:linear-gradient(135deg,#1f9cff,#79b9ff);
+font-size:14px;
+font-weight:600;
+cursor:pointer;
+color:#00152e;
+}
+
+.back-btn{
+background:none;
+border:2px solid #79b9ff;
+color:#79b9ff;
+padding:8px 18px;
+border-radius:25px;
+cursor:pointer;
+margin-bottom:15px;
+font-size:14px;
+}
+
+.back-btn:hover{
+background:#79b9ff;
+color:#00152e;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>ROYAL THE EVENT PLANNER</h1>
+</header>
+
+<div class="container">
+
+<!-- SERVICES -->
+<div id="servicesSection">
+  
+  <div class="back-btn-container">
+    <button class="back-btn" onclick="history.back()">← Back</button>
+  </div>
+<h2>Select Your Service</h2>
+<div class="grid" id="servicesGrid"></div>
+</div>
+
+<!-- PACKAGES -->
+<div id="packagesSection" style="display:none;">
+<button class="back-btn" onclick="backToServices()">⬅ Back to Services</button>
+<h2 id="packageTitle"></h2>
+<div class="grid" id="packageGrid"></div>
+</div>
+
+</div>
+
+<script>
+
+const services=[
+"Birthday Decoration",
+"Anniversary Decoration",
+"Baby Shower Decoration",
+"Event Decoration",
+"Valentines Day Decoration",
+"Haldi & Mehndi Decoration",
+"Room Decoration",
+"Other Decoration"
+];
+
+const packages={
+"Birthday Decoration":[2499,2999,3599,4199,4999,5999],
+"Anniversary Decoration":[1999,2499,2999,3599,4199,4999],
+"Baby Shower Decoration":[2499,3599,4999,5999],
+"Event Decoration":[3599,4999,5499,5999,6999,7999],
+"Valentines Day Decoration":[1999,2499,2999,3599,4199,4999],
+"Haldi & Mehndi Decoration":[3499,4999,5999,6999,7999],
+"Room Decoration":[2199,2999,3599,4199,5999],
+"Other Decoration":[1999,2499,2999,3599,4199,4999,7999]
+};
+
+const images={
+"Birthday Decoration":"Images/birthday.jpg",
+"Anniversary Decoration":"Images/bannerone.jpg",
+"Baby Shower Decoration":"Images/babyshower.jpg",
+"Event Decoration":"Images/bannerfive.jpg",
+"Valentines Day Decoration":"Images/bannertwo.jpg",
+"Haldi & Mehndi Decoration":"Images/bannerth.jpg",
+"Room Decoration":"Images/bannersix.jpg",
+"Other Decoration":"Images/other.jpg"
+};
+
+let servicesGrid=document.getElementById("servicesGrid");
+let packageGrid=document.getElementById("packageGrid");
+
+services.forEach(s=>{
+servicesGrid.innerHTML+=`
+<div class="card" onclick="openPackages('${s}')">
+<img src="${images[s]}">
+<div class="card-body">
+<h3>${s}</h3>
+</div>
+</div>`;
+});
+
+function openPackages(service){
+document.getElementById("servicesSection").style.display="none";
+document.getElementById("packagesSection").style.display="block";
+document.getElementById("packageTitle").innerText=service+" Packages";
+packageGrid.innerHTML="";
+
+packages[service].forEach(price=>{
+packageGrid.innerHTML+=`
+<div class="card">
+<img src="${images[service]}">
+<div class="card-body">
+<h3>${service}</h3>
+<div class="price">₹${price}</div>
+<button class="btn" onclick="goBooking('${service}','${price}')">Book Now</button>
+</div>
+</div>`;
+});
+}
+
+function backToServices(){
+document.getElementById("packagesSection").style.display="none";
+document.getElementById("servicesSection").style.display="block";
+}
+
+function goBooking(service,price){
+window.location=`booking.html?service=${encodeURIComponent(service)}&price=${encodeURIComponent(price)}`;
+}
+
+</script>
+
+</body>
+</html>

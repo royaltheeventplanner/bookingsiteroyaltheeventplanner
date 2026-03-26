@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payment | Royal The Event Planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(180deg,#020b22,#000814);
+color:white;
+}
+
+header{
+background:linear-gradient(135deg,#0a2cff,#1f9cff);
+padding:18px;
+text-align:center;
+font-size:22px;
+font-weight:600;
+}
+
+.container{
+max-width:520px;
+margin:30px auto;
+padding:20px;
+}
+
+.card{
+background:linear-gradient(180deg,#061737,#040b1e);
+border-radius:18px;
+padding:30px;
+box-shadow:0 10px 30px rgba(0,0,0,.6);
+text-align:center;
+}
+
+.amount{
+font-size:26px;
+color:#00ffb3;
+font-weight:600;
+margin:12px 0 20px;
+}
+
+#qrcode{
+background:white;
+padding:10px;
+display:inline-block;
+border-radius:12px;
+}
+
+input[type="text"]{
+margin-top:20px;
+width:100%;
+padding:14px;
+border-radius:10px;
+border:none;
+font-size:15px;
+}
+
+input[type="file"]{
+margin-top:12px;
+}
+
+button{
+margin-top:20px;
+width:100%;
+padding:15px;
+border:none;
+border-radius:30px;
+font-size:17px;
+font-weight:600;
+cursor:pointer;
+background:linear-gradient(135deg,#1f9cff,#7dbbff);
+color:#00152e;
+}
+</style>
+</head>
+
+<body>
+
+<header>Confirm Payment</header>
+
+<div class="container">
+<div class="card">
+
+<h3>Scan & Pay</h3>
+
+<div class="amount">₹ <span id="amountTxt"></span></div>
+
+<div id="qrcode"></div>
+
+<p style="margin-top:10px;">UPI ID: <b>9315149878@ptsbi</b></p>
+
+<input type="text" id="txn" placeholder="Enter Transaction ID / UTR No" required>
+
+<input type="file" id="screenshot" required>
+
+<button onclick="confirmPayment()">Confirm Payment</button>
+
+</div>
+</div>
+
+<script>
+emailjs.init("lzMsmbUCpVXBllyPl");
+
+const url=new URLSearchParams(window.location.search);
+
+let amount=url.get("amount") || "0";
+let name=url.get("name");
+let phone=url.get("phone");
+let email=url.get("email");
+let service=url.get("service");
+let pkg=url.get("package");
+let date=url.get("date");
+let time=url.get("time");
+let address=url.get("address");
+
+document.getElementById("amountTxt").innerText=amount;
+
+// QR Generate
+new QRCode(document.getElementById("qrcode"),{
+text:`upi://pay?pa=8377958532@ptsbi&pn=Royal%20The%20Event%20Planner&am=${amount}&cu=INR`,
+width:200,
+height:200
+});
+
+function confirmPayment(){
+
+let txn=document.getElementById("txn").value;
+
+if(txn==""){
+alert("Please enter transaction ID");
+return;
+}
+
+let data={
+name:name,
+phone:phone,
+email:email,
+service:service,
+package:pkg,
+date:date,
+time:time,
+address:address,
+amount:amount,
+transaction:txn
+};
+
+emailjs.send("royal_the_event_planner","template_booking",data)
+.then(()=>{
+alert("Payment Successful! Booking Confirmed.");
+window.location="success.html";
+})
+.catch(()=>{
+alert("Mail Failed! Please try again.");
+});
+
+}
+</script>
+
+</body>
+</html>

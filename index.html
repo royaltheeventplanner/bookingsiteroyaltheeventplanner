@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Royal The Event Planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:#030b1d;
+color:white;
+}
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(2,10,35,0.75),rgba(2,10,35,0.85)),
+url('https://images.unsplash.com/photo-1607083202899-8c61c7f96c19?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-family:'Playfair Display',serif;
+font-size:52px;
+letter-spacing:2px;
+color:#79b9ff;
+margin-bottom:10px;
+}
+
+.hero h2{
+font-weight:400;
+font-size:26px;
+margin-bottom:15px;
+color:#e2efff;
+}
+
+.hero p{
+font-size:18px;
+margin:5px 0;
+color:#cfdfff;
+}
+
+.btn{
+margin-top:25px;
+padding:16px 38px;
+background:linear-gradient(135deg,#2e8bff,#79b9ff);
+border:none;
+border-radius:40px;
+font-size:20px;
+font-weight:600;
+cursor:pointer;
+color:#001b3f;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+background:linear-gradient(135deg,#79b9ff,#2e8bff);
+}
+
+.features{
+display:flex;
+gap:25px;
+margin-top:35px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.feature{
+background:rgba(46,139,255,0.15);
+border:1px solid rgba(121,185,255,0.35);
+padding:12px 25px;
+border-radius:25px;
+font-size:14px;
+color:#d6e6ff;
+}
+.packages{
+padding:80px 6%;
+background:#050f2b;
+text-align:center;
+}
+
+.packages h2{
+font-family:'Playfair Display',serif;
+font-size:38px;
+margin-bottom:40px;
+color:#79b9ff;
+}
+
+.package-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:25px;
+}
+
+.package-card{
+background:#071638;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 0 15px rgba(121,185,255,0.15);
+transition:0.4s;
+}
+
+.package-card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 25px rgba(121,185,255,0.4);
+}
+
+.package-card img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+.package-card h3{
+margin:15px 0 5px;
+color:#79b9ff;
+}
+
+.package-card p{
+margin-bottom:12px;
+font-size:15px;
+color:#d7e6ff;
+}
+
+.package-card button{
+margin-bottom:18px;
+padding:10px 22px;
+border:none;
+border-radius:25px;
+background:linear-gradient(135deg,#2e8bff,#79b9ff);
+font-weight:600;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+<h1>ROYAL THE EVENT PLANNER</h1>
+<h2>✨ Book Your Dream Decoration Today ✨</h2>
+
+<p>Luxury Birthday • Anniversary • Baby Shower • Event • Room Decoration</p>
+<p>📞 9315149878</p>
+
+<div class="features">
+  <div class="feature">Premium Balloon Decoration</div>
+  <div class="feature">Light & Flower Decor</div>
+  <div class="feature">Affordable Packages</div>
+  <div class="feature">On-Time Setup</div>
+</div>
+
+<button class="btn" onclick="window.location='services.html'">Explore Our Services</button>
+
+</div>
+<section class="packages">
+  <h2>Our Popular Packages</h2>
+
+  <div class="package-grid">
+
+    <div class="package-card">
+      <img src="Images/birthday.jpg" alt="Birthday Decoration">
+      <h3>Birthday Decoration</h3>
+      <p>Starting from ₹1999</p>
+    </div>
+
+    <div class="package-card">
+      <img src="Images/babyshower.jpg" alt="Baby Shower">
+      <h3>Baby Shower</h3>
+      <p>Starting from ₹2499</p>
+    </div>
+
+    <div class="package-card">
+      <img src="Images/bannerone.jpg" alt="Anniversary Decoration">
+      <h3>Anniversary Decoration</h3>
+      <p>Starting from ₹1999</p>
+    </div>
+
+    <div class="package-card">
+      <img src="Images/bannersix.jpg" alt="Room Decoration">
+      <h3>Room Decoration</h3>
+      <p>Starting from ₹2199</p>
+    </div>
+
+
+  </div>
+</section>
+
+</body>
+</html>
